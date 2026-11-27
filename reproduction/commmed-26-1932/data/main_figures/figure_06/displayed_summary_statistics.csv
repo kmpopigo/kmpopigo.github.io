@@ -1,0 +1,9 @@
+panel,group,metric,time_years,estimate,lower_95ci,upper_95ci,unit
+a,Overall contrast as displayed,Hazard ratio,,0.54,0.4,0.72,HR
+a,Group 0,Median survival,,7.81,7.32,8.86,years
+a,Group 1,Survival,6.0,78.8,73.7,84.4,percent
+a,Group 0,Survival,6.0,65.5,59.8,71.8,percent
+b,Overall contrast as displayed,Hazard ratio,,0.55,0.41,0.73,HR
+b,Group 0,Median survival,,7.87,7.48,8.83,years
+b,Group 1,Survival,6.0,79.3,74.0,84.9,percent
+b,Group 0,Survival,6.0,67.1,61.4,73.2,percent

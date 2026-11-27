@@ -1,0 +1,9 @@
+Variable,Label,Description
+km_curve_id,KM curve ID,"Unique identifier for each KM curve within a KM image, used to distinguish between the pair of curves present in the image."
+km_image_id,KM image ID,Identifier linking to the source KM image record in RA_KM.csv.
+group,Group label,"Identifier for the specific treatment arm, matching either the reference_group or experimental_group field in the corresponding RA_KM.csv file."
+sample_size,Sample size (N),Total number of patients in the group.
+number_of_events,Number of events (E),Total number of patients with observed events in the group. Recorded as NULL if unavailable.
+at_risk_table,At-risk table (R),"JSON-formatted string of time points and corresponding number at risk (format: [[time, number], ...]). Recorded as NULL if unavailable."
+median_survival_time,Median survival time,String containing reported median survival time and 95% CI. Recorded as NULL if unavailable.
+"one_year_survival_rate, ..., five_year_survival_rate",1-year to 5-year survival rates,"Five separate variables recording the survival probability (S(t)) at years 1, 2, 3, 4, and 5. Recorded as NULL if unavailable."

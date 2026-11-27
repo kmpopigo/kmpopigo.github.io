@@ -1,0 +1,6 @@
+Variable,Label,Description
+km_curve_id,KM curve ID,"Unique identifier for the KM curve image, where each image contains a single KM curve. This ID corresponds to the source image file in the km_curve_images/ directory."
+group,Group label,"Identifier for the specific study cohort or dataset series (e.g., TCGA-LUAD or GSE10300_RFS) from which the KM curve and its corresponding IPD were obtained."
+sample_size,Sample size (N),Total number of patients in the KM curve.
+number_of_events,Number of events (E),Total number of patients with observed events.
+at_risk_table,At-risk table (R),"JSON-formatted string of time points and corresponding number at risk (format: [[time, number], ...])."

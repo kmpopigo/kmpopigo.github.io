@@ -1,0 +1,98 @@
+from pathlib import Path
+import sys
+
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import OUTPUTS, read_csv, save_figure
+
+METHOD_LABEL = {"ikm": "iKM", "ipdfromkm": "IPDfromKM", "kmtoipd": "KMtoIPD"}
+COLORS = {"ours": "#287D6C", "ikm": "#9C7600", "ipdfromkm": "#3E6F8E", "kmtoipd": "#B84A32"}
+
+
+def p_text(value):
+    return "p < 0.001" if value < 0.001 else f"p = {value:.3f}"
+
+
+def main():
+    data = read_csv("main_figures/figure_02/image_level_errors.csv")
+    frequency = read_csv("main_figures/figure_01/panel_b_constraint_frequency.csv").set_index("combination")
+    order = ["NR", "NER", "NRC", "NERC", "NC", "NEC", "NE", "N"]
+    rows = []
+    for combo in order:
+        methods = [None] if combo in {"NRC", "NEC", "NERC"} else ["kmtoipd"] if combo == "NC" else ["ikm", "ipdfromkm"]
+        for method in methods:
+            subset = data[data["constraint_combination"].eq(combo)]
+            ours = subset["kmpopigo_absolute_log_hr_error"].to_numpy(float)
+            row = {"combo": combo, "method": method or "none", "n": len(subset),
+                   "prevalence_percent": frequency.loc[combo, "exact_percent"],
+                   "ours_mean": ours.mean(), "ours_sd": ours.std(ddof=1)}
+            if method:
+                comparator = subset[f"{method}_absolute_log_hr_error"].to_numpy(float)
+                row.update({
+                    "comparator_mean": comparator.mean(), "comparator_sd": comparator.std(ddof=1),
+                    "reduction_percent": 100 * (comparator.mean() - ours.mean()) / comparator.mean(),
+                    "paired_t_pvalue": stats.ttest_rel(ours, comparator).pvalue,
+                })
+            rows.append(row)
+    summary = pd.DataFrame(rows)
+    OUTPUTS.mkdir(parents=True, exist_ok=True)
+    summary.to_csv(OUTPUTS / "figure_02_paired_summary.csv", index=False)
+
+    y = 0.0
+    for index, row in enumerate(rows):
+        if index and rows[index - 1]["combo"] != row["combo"]:
+            y += 0.52
+        row["y"] = y
+        y += 1.0
+    fig, ax = plt.subplots(figsize=(12.5, 8.8))
+    for index, row in enumerate(rows):
+        yy = row["y"]
+        if index == 0 or rows[index - 1]["combo"] != row["combo"]:
+            group_rows = [r for r in rows if r["combo"] == row["combo"]]
+            ax.axhspan(min(r["y"] for r in group_rows) - 0.48, max(r["y"] for r in group_rows) + 0.48,
+                       color="#F3F6F5", zorder=0)
+        if row["method"] != "none":
+            ax.annotate("", xy=(row["ours_mean"], yy), xytext=(row["comparator_mean"], yy),
+                        arrowprops={"arrowstyle": "-|>", "color": "black", "lw": 1.2})
+            ax.scatter(row["comparator_mean"], yy, s=48, facecolor="white",
+                       edgecolor=COLORS[row["method"]], linewidth=1.8, zorder=3)
+            ax.text(1.03, yy, f'{row["reduction_percent"]:.1f}%', transform=ax.get_yaxis_transform(),
+                    va="center", fontsize=8)
+            ax.text(1.18, yy, p_text(row["paired_t_pvalue"]), transform=ax.get_yaxis_transform(),
+                    va="center", fontsize=8)
+        else:
+            ax.text(1.03, yy, "No comparator", transform=ax.get_yaxis_transform(), va="center", fontsize=8)
+        ax.scatter(row["ours_mean"], yy, s=55, color=COLORS["ours"], edgecolor="white", zorder=4)
+        ax.text(row["ours_mean"], yy + 0.22, f'{row["ours_mean"]:.3f} ({row["ours_sd"]:.3f})',
+                ha="center", va="top", fontsize=6.7, color=COLORS["ours"])
+    labels = []
+    for row in rows:
+        comparison = "KM-PoPiGo only" if row["method"] == "none" else f'KM-PoPiGo vs {METHOD_LABEL[row["method"]]}'
+        labels.append(f'{comparison}\n{row["combo"]} ({row["prevalence_percent"]:.1f}%), {row["n"]} images')
+    ax.set_yticks([row["y"] for row in rows], labels)
+    ax.set_ylim(y - 0.25, -0.65)
+    ax.set_xlim(0, 0.105)
+    ax.set_xlabel("Mean absolute log HR error; values are mean (SD)")
+    ax.text(1.03, -0.60, "Error reduction", transform=ax.get_yaxis_transform(), fontsize=8)
+    ax.text(1.18, -0.60, "Paired test", transform=ax.get_yaxis_transform(), fontsize=8)
+    ax.grid(axis="x", color="#DDDDDD", linewidth=0.6)
+    ax.set_axisbelow(True)
+    for side in ["top", "right", "left"]:
+        ax.spines[side].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    handles = [Line2D([0], [0], marker="o", color="none", markerfacecolor=COLORS["ours"],
+                      markersize=8, label="KM-PoPiGo")]
+    handles += [Line2D([0], [0], marker="o", color="none", markerfacecolor="white",
+                       markeredgecolor=COLORS[m], markersize=8, label=METHOD_LABEL[m]) for m in METHOD_LABEL]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0, 1.04), ncol=4, frameon=False)
+    fig.subplots_adjust(left=0.25, right=0.81, top=0.92, bottom=0.09)
+    save_figure(fig, "figure_02_hr_benchmark")
+
+
+if __name__ == "__main__":
+    main()

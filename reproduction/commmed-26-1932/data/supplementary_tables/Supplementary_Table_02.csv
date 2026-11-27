@@ -1,0 +1,5 @@
+metric,count_type,N,NE,NR,NC,NER,NEC,NRC,NERC
+HR,Comparisons,978,483,917,737,466,429,711,418
+Median survival,Curves,1491,798,1373,1214,768,746,1163,724
+Survival rate,Curves,425,285,411,371,289,271,373,271
+Survival rate,Observations,595,386,579,560,397,402,563,402
