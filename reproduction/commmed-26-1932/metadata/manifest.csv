@@ -1,7 +1,7 @@
 file,rows,sha256,privacy_scope
 data/main_figures/figure_01/panel_a_method_support.csv,32,c574c5856675b6f72d7485e075d37cb282aeabd527a7b635add87a5f8d0f600e,Aggregated or anonymous figure-level observations; no patient-level records
 data/main_figures/figure_01/panel_b_constraint_frequency.csv,8,761411048d913665a16e7d800a70ffb0b5f4d6963ce0e36c6a0b8e831d5f0950,Aggregated or anonymous figure-level observations; no patient-level records
-data/main_figures/figure_02/image_level_errors.csv,5139,8802f053cb7172f354aa2b7fdc70c62f0ade91edbc5f23f8bf3e6e42e4ef71c6,Aggregated or anonymous figure-level observations; no patient-level records
+data/main_figures/figure_02/image_level_errors.csv,5139,d6b65138b68ec8ae23cf8886c31906da6f37e131f4372e0b2a0bcb598fc0a9a4,Aggregated or anonymous figure-level observations; no patient-level records
 data/main_figures/figure_03/panel_a_analysis_errors.csv,1848,55f1f3dcc9ae4516e3b559243e1e95742101ac8c44223548f3b87d6ac3688a61,Aggregated or anonymous figure-level observations; no patient-level records
 data/main_figures/figure_03/panel_a_summary.csv,8,8bed5b858cfc63b6fd567d913fdefe87f1f42cb2d667bc9d34337c6dc0d6cd35,Aggregated or anonymous figure-level observations; no patient-level records
 data/main_figures/figure_03/panel_b_log_hr_errors.csv,4000,cfdc2dde890053efd4f136aecf60faeb2475b3afa1bd80ada09eda83350f32fd,Aggregated or anonymous figure-level observations; no patient-level records
