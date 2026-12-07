@@ -2,6 +2,8 @@
 
 This repository contains the plotting scripts and numerical data for Figs. 1a–b, 2, 3a–d, 4a–b and 5b, d of the KM-PoPiGo manuscript.
 
+These scripts redraw the supplied numerical summaries; they do not reproduce the full analysis pipeline or every schematic, point layer and panel design.
+
 ## Usage
 
 Install the dependencies and run the plotting scripts.
