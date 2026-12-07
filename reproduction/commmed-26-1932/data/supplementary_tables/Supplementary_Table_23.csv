@@ -1,7 +1,0 @@
-role_in_simulation,geo_accession,selected_analysis_id,original_endpoint,sample_size,max_followup_months
-Surrogate treatment,GSE27150,GSE27150_OS,OS,81,58.0
-Control 1,GSE28735,GSE28735_OS,OS,42,51.0
-Control 2,GSE41994,GSE41994_PFS,TTP,97,56.0
-Control 3,GSE76427,GSE76427_PFS,RFS,108,58.32
-Control 4,GSE53622,GSE53622_OS,OS,60,58.2
-Control 5,GSE24550,GSE24550_OS,DFS,77,59.64

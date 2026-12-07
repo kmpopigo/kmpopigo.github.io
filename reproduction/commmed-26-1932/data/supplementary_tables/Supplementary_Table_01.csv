@@ -1,9 +1,0 @@
-constraint_scenario,strategy,mae_log_hr,sd_absolute_error
-NC,Constrained,0.101,0.094
-NC,Uniform,0.114,0.105
-NRC,Constrained,0.083,0.073
-NRC,Uniform,0.095,0.086
-NEC,Constrained,0.027,0.029
-NEC,Uniform,0.034,0.042
-NERC,Constrained,0.026,0.029
-NERC,Uniform,0.034,0.043

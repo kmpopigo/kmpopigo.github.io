@@ -1,4 +1,0 @@
-method,contrast,hr,lower_95ci,upper_95ci
-Original IPD,Group A versus Group B,0.8387580007028792,0.7768329762491086,0.90561909479749
-"Full reconstruction (NERC, seed 0)",Group A versus Group B,0.8363847436731676,0.7746539427174396,0.9030340136791593
-"Half reconstruction (NERC, seed 0)",Group A versus Group B,0.8384787982251081,0.7765826171300148,0.9053075465531772
