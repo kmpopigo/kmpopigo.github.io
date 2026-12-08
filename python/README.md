@@ -146,6 +146,21 @@ result = reconstruct(
 )
 ```
 
+For the Fig. 2 comparisons, override the defaults with the manuscript-aligned settings below. Run each input with seeds 0–4.
+
+```python
+result = reconstruct(
+    "path/to/input.json",
+    loss_style="paper",
+    patience=200,
+    max_seconds=None,
+    max_generations=100000,
+    population_size=100,
+    restarts=1,
+    seed=0,  # repeat with seeds 1–4
+)
+```
+
 For identical IPD, fix the data, options, seed, and Python environment and disable wall-clock limits. Restarts use `seed`, `seed + 1`, and so on. With a time limit enabled, different machines may stop at different generations.
 
 The default `censoring_strategy="uniform"` places events at annotated breakpoints and distributes censoring times uniformly within intervals. The optional `marked_window` strategy uses the earliest and latest visible censoring marks to constrain placement where possible and records fallbacks otherwise. Neither strategy claims to recover the original censoring times uniquely.
